@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - SecureTech{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-xxl-10">
+        <div class="glass-card p-4 p-lg-5">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+                <div>
+                    <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2">Welcome</span>
+                    <h1 class="display-6 fw-bold mt-3">Hello, {{ request.user.username }}.</h1>
+                    <p class="text-muted">You’re signed in to SecureTech. Manage your projects, review status, and explore the authenticated experience.</p>
+                </div>
+                <div>
+                    <a href="{% url 'logout' %}" class="btn btn-outline-light">Sign out</a>
+                </div>
+            </div>
+            <div class="row row-cols-1 row-cols-md-3 g-4 mt-4">
+                <div class="col">
+                    <div class="p-4 rounded-4 bg-white bg-opacity-5 h-100">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <span class="feature-icon"><i class="fas fa-server"></i></span>
+                            <div>
+                                <h5 class="mb-0">Backend ready</h5>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-0">The Django backend is configured with authentication, templates, and routing for production-ready growth.</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="p-4 rounded-4 bg-white bg-opacity-5 h-100">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <span class="feature-icon"><i class="fas fa-mobile-screen"></i></span>
+                            <div>
+                                <h5 class="mb-0">Responsive design</h5>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-0">The UI adapts beautifully to mobile, tablet, and desktop screens using Bootstrap and glassmorphism styling.</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="p-4 rounded-4 bg-white bg-opacity-5 h-100">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <span class="feature-icon"><i class="fas fa-shield-halved"></i></span>
+                            <div>
+                                <h5 class="mb-0">Secure session</h5>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-0">User sessions are managed by Django auth, with a straightforward sign-out action and protected dashboard access.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
